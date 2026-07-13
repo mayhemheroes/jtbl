@@ -1,0 +1,16 @@
+# Mayhem target: jtbl JSON/JSON-Lines-to-table converter (Atheris/libFuzzer harness).
+# The cmd binary is the compiled ELF launcher that drives mayhem/fuzz_jtbl.py; Atheris
+# instruments the jtbl module so the run records coverage (edges).
+# Target name `fuzz-json-to-table` is the fork's HISTORICAL Mayhem target slug (kept so the
+# existing run/defect history on app.mayhem.security is not orphaned).
+project: jtbl
+target: fuzz-json-to-table
+
+cmds:
+  - cmd: /mayhem/jtbl_fuzzer
+    libfuzzer: true
+
+# Seed corpus (file:// URI per the Mayhemfile schema) + the server-accumulated corpus tar.
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-json-to-table/testsuite
